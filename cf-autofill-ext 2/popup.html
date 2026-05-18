@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CF Auto-Fill</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 260px;
+      font-family: 'Segoe UI', Consolas, monospace;
+      background: #0d0d1a;
+      color: #e0e0e0;
+      padding: 16px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #1e2a3a;
+      padding-bottom: 10px;
+    }
+
+    .dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: #00d4ff;
+      box-shadow: 0 0 6px #00d4ff;
+      flex-shrink: 0;
+    }
+
+    .header h1 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #00d4ff;
+      letter-spacing: 0.5px;
+    }
+
+    .label {
+      font-size: 11px;
+      color: #888;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .value {
+      font-size: 18px;
+      font-weight: 700;
+      color: #00ff99;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+      min-height: 24px;
+    }
+
+    .value.empty {
+      color: #555;
+      font-size: 13px;
+      font-weight: 400;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #1e3a5f;
+      border-radius: 5px;
+      background: #0a1628;
+      color: #aaa;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .btn:hover {
+      background: #112040;
+      color: #fff;
+      border-color: #00d4ff;
+    }
+
+    .hint {
+      margin-top: 12px;
+      font-size: 11px;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    .hint span {
+      color: #00d4ff;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="dot"></div>
+    <h1>CF Problem Auto-Fill</h1>
+  </div>
+
+  <div class="label">Last saved problem</div>
+  <div class="value empty" id="problemCode">—</div>
+
+  <button class="btn" id="clearBtn">Clear saved problem</button>
+
+  <div class="hint">
+    Visit a <span>problem page</span> and the code will be saved automatically,
+    then auto-filled on the <span>submit page</span>.
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

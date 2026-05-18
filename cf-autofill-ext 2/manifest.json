@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "CF Problem Auto-Fill",
+  "version": "1.0",
+  "description": "Automatically fills the problem number on Codeforces submit page when navigating from a problem page.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://codeforces.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://codeforces.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "CF Auto-Fill"
+  },
+  "icons": {
+    "16":  "icons/icon16.png",
+    "48":  "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
